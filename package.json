@@ -1,0 +1,12 @@
+{
+  "name": "roomdeck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-only meeting room booking app, built for demoing Jira triage and coding agents.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

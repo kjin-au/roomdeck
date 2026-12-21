@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RoomDeck · Meeting room booking</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><rect x='8' y='9' width='16' height='14' rx='3' fill='white'/></svg>" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">RoomDeck</span>
+      </div>
+
+      <nav class="date-nav" aria-label="Choose day">
+        <button class="icon-btn" id="prev-day" aria-label="Previous day">‹</button>
+        <button class="btn btn-ghost" id="today-btn">Today</button>
+        <button class="icon-btn" id="next-day" aria-label="Next day">›</button>
+        <h1 class="date-label" id="date-label"></h1>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="user-chip" id="user-chip"></span>
+        <button class="btn btn-primary" id="new-booking-btn">+ New booking</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="filters" aria-label="Filter rooms"></aside>
+
+      <main class="main">
+        <section class="card timeline-card">
+          <div class="card-header">
+            <h2>Room availability</h2>
+            <p class="muted" id="room-count"></p>
+          </div>
+          <div class="timeline" id="timeline"></div>
+          <p class="hint">Tip: click an empty slot to book it, or click a booking to edit it.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>My upcoming bookings</h2>
+          </div>
+          <div id="my-bookings"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="modal" id="booking-dialog" aria-labelledby="booking-dialog-title">
+      <form id="booking-form" method="dialog" novalidate>
+        <header class="modal-header">
+          <h2 id="booking-dialog-title">New booking</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+        </header>
+
+        <div class="modal-body">
+          <label class="field">
+            <span>Meeting title</span>
+            <input name="title" type="text" placeholder="e.g. Sprint planning" autocomplete="off" />
+            <small class="error" data-error="title"></small>
+          </label>
+
+          <label class="field">
+            <span>Organizer</span>
+            <input name="organizer" type="text" autocomplete="off" />
+            <small class="error" data-error="organizer"></small>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Room</span>
+              <select name="roomId"></select>
+              <small class="error" data-error="roomId"></small>
+            </label>
+            <label class="field field-narrow">
+              <span>Attendees</span>
+              <input name="attendees" type="number" min="1" step="1" />
+              <small class="error" data-error="attendees"></small>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Date</span>
+              <input name="date" type="date" />
+              <small class="error" data-error="date"></small>
+            </label>
+            <label class="field field-narrow">
+              <span>Start</span>
+              <input name="start" type="time" step="1800" />
+            </label>
+            <label class="field field-narrow">
+              <span>End</span>
+              <input name="end" type="time" step="1800" />
+            </label>
+          </div>
+          <small class="error" data-error="time"></small>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-danger-ghost" id="delete-booking-btn" hidden>Delete booking</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-booking-btn">Book room</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
