@@ -1,0 +1,65 @@
+name: Reset demo
+
+# Puts the repo back to the `demo-baseline` tag: main is reset, open PRs are
+# closed (unless labelled "keep"), their branches are deleted, and the site is
+# redeployed. Run it from the Actions tab before each demo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "reset" to confirm. This rewrites main.'
+        required: true
+      close_prs:
+        description: 'Close open pull requests (PRs labelled "keep" are left alone)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: reset-demo
+
+jobs:
+  reset:
+    if: inputs.confirm == 'reset'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reset main to demo-baseline
+        run: |
+          git fetch --tags --force
+          baseline=$(git rev-list -n 1 demo-baseline)
+          echo "Resetting main from $(git rev-parse origin/main) to $baseline"
+          git push --force origin "$baseline:refs/heads/main"
+
+      - name: Close open pull requests and delete their branches
+        if: inputs.close_prs
+        run: |
+          gh pr list -R "$REPO" --state open --json number,labels,headRefName \
+            --jq '.[] | select([.labels[].name] | index("keep") | not) | .number' |
+          while read -r pr; do
+            echo "Closing PR #$pr"
+            gh pr close "$pr" -R "$REPO" --delete-branch --comment "Closed by the Reset demo workflow."
+          done
+
+      - name: Redeploy GitHub Pages
+        run: gh workflow run pages.yml -R "$REPO" --ref main
+
+      - name: Summary
+        run: |
+          {
+            echo "### Demo reset"
+            echo "- main is back at \`demo-baseline\` ($(git rev-list -n 1 demo-baseline | cut -c1-7))"
+            echo "- Pages redeploy started; the live site has the original bugs again in about a minute"
+            echo "- Remember to reset Jira and click **Reset demo data** in the app"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -28,6 +28,11 @@ npm test
 Data is kept in `localStorage`. Use **Reset demo data** in the sidebar to restore the
 sample bookings.
 
+## Resetting the demo
+This repo is used for live demos. The `demo-baseline` tag marks the starting state. To go back
+to it, open **Actions → Reset demo → Run workflow** and type `reset`. That resets `main`, closes
+open PRs (except ones labelled `keep`) and redeploys the site.
+
 ## Project layout
 See [AGENTS.md](AGENTS.md) for the code layout, conventions and how folders map to the Jira **Area** field.
 
