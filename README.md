@@ -29,7 +29,7 @@ Data is kept in `localStorage`. Use **Reset demo data** in the sidebar to restor
 sample bookings.
 
 ## Project layout
-See [AGENTS.md](AGENTS.md) for the code layout, conventions and how areas map to Jira components.
+See [AGENTS.md](AGENTS.md) for the code layout, conventions and how folders map to the Jira **Area** field.
 
 ## License
 MIT

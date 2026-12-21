@@ -1,18 +1,18 @@
-# Each area of the app maps to a Jira component and an owning team.
+# Each area of the app maps to a value of the Jira "Area" field and an owning team.
 # All areas are owned by one account for the demo; swap in real teams as needed.
 
-# Component: UI (timeline, dialogs, lists, styling)
+# Area: UI (timeline, dialogs, lists, styling)
 /index.html        @kjin-au
 /css/              @kjin-au
 /js/ui/            @kjin-au
 
-# Component: Booking rules (conflicts, validation)
+# Area: Booking rules (conflicts, validation)
 /js/booking/       @kjin-au
 
-# Component: Rooms (room catalogue, search & filters)
+# Area: Rooms (room catalogue, search & filters)
 /js/rooms/         @kjin-au
 
-# Component: Platform (storage, date/time utilities, tooling)
+# Area: Platform (storage, date/time utilities, tooling)
 /js/data/          @kjin-au
 /js/utils/         @kjin-au
 /scripts/          @kjin-au

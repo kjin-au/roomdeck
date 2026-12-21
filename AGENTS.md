@@ -11,8 +11,11 @@ Bookings are stored in `localStorage`.
 - `npm start`: serve the app at http://localhost:8080
 - `npm test`: run the unit tests (Node's built-in test runner, no install needed)
 
-## Layout and Jira components
-| Path | Jira component | Contents |
+## Layout and Jira areas
+Jira issues for this repo have an **Area** dropdown field (UI, Booking rules, Rooms,
+Platform). Use this table to map an Area to code, or code to an Area:
+
+| Path | Jira Area | Contents |
 |---|---|---|
 | `js/ui/`, `css/`, `index.html` | UI | Rendering, dialog, filters sidebar, styling |
 | `js/booking/` | Booking rules | Conflict detection, form validation |
